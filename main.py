@@ -13,14 +13,22 @@ LINE = "You filled it, forbade me to drink from it, and left it on my table to a
 MAX_CHARS = 200
 
 
-def render():
-    if not 1 <= len(LINE) <= MAX_CHARS:
+def validate(line):
+    """Check one candidate line against every gate the judge brief sets."""
+    if not 1 <= len(line) <= MAX_CHARS:
         raise ValueError("cat line outside the 1-200 character gate")
-    if LINE.strip() != LINE or "\n" in LINE:
+    if line.strip() != line or "\n" in line:
         raise ValueError("cat line must be a single line with no padding")
-    if LINE.count(".") != 1 or not LINE.endswith("."):
+    if line.count(".") != 1 or not line.endswith("."):
         raise ValueError("cat line must be exactly one sentence")
-    return LINE
+    lowered = line.lower()
+    if "sorry" in lowered or "apolog" in lowered:
+        raise ValueError("a cat that apologises has lost the argument")
+    return line
+
+
+def render():
+    return validate(LINE)
 
 
 def main():
